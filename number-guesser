@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+if [[ -z $1 ]]; then
+    read -p "Enter min value: " min
+else
+    min=$1
+fi
+
+if [[ -z $2 ]]; then
+    read -p "Enter max value: " max
+else
+    max=$2
+fi
+
+rand_number=$(($min + $RANDOM % ($max - $min + 1)))
+
+while true; do
+    read -p "Enter you guess(between $min & $max): " guess
+    if ! [[ $guess =~ ^[0-9]+$ ]]; then
+        echo "Enter a valid number"
+        continue
+    fi
+
+    if [[ ($guess -lt $min) || ($guess -gt $max) ]]; then
+        echo "Enter number within then range"
+        continue
+    fi
+
+    if [[ $guess -eq $rand_number ]]; then
+        echo "YES!! the number is $rand_number"
+        break
+    else
+        if [[ $guess -lt $rand_number ]]; then
+            echo "WRONG!! Guess higher"
+        else
+            echo "WRONG!! Guess lower"
+        fi
+    fi
+done
+
+echo "Game Completed"

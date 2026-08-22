@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+add() {
+    local a=$1
+    local b=$2
+    echo $((a + b))
+}
+
+sub() {
+    local a=$1
+    local b=$2
+    echo $((a - b))
+}
+
+mul() {
+    local a=$1
+    local b=$2
+    echo $((a * b))
+}
+
+divide() {
+    local a=$1
+    local b=$2
+    if [[ "$b" -eq 0 ]]; then
+        echo "Divide by zero can't be done."
+        return 1
+    fi
+    echo $((a / b))
+}
+
+# input a
+if ! [[ $1 ]]; then
+    read -p "Enter a: " a
+else
+    a=$1
+fi
+
+# input op
+if ! [[ $2 ]]; then
+    read -p "Enter operation: " op
+else
+    op=$2
+fi
+
+# input a
+if ! [[ $3 ]]; then
+    read -p "Enter b: " b
+else
+    b=$3
+fi
+
+# perform calculation
+if [[ $op == "+" ]]; then
+    add "$a" "$b"
+elif [[ $op == "-" ]]; then
+    sub "$a" "$b"
+elif [[ $op == "*" ]]; then
+    mul "$a" "$b"
+elif [[ $op == "/" ]]; then
+    divide "$a" "$b"
+fi
+
+echo operation done
