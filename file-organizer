@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+# loop through the files and organize them.
+#		- have the script take the location of the folder that has unorganized files to organize it.
+# 		- check in each iteration the file extension and put it in the respetive folder.
+# 		- use regex to check for file extension.
+#		- sort documents(.pdf,.txt), Audios(.mp3), Videos(.mp4), Image(.jpg,.jpeg,.png), Archives/compressed files(.zip), codes/scripts(.sh,.py,.cpp,.c)
+
+# take the location of the unorganized folder
+
+# either enter it as argument while calling the script or prompt if not passed as argument.
+if [[ -z $1 ]]; then
+    read -p "Enter the unorganized folder path: " PATH
+else
+    PATH=$1
+fi
+
+# create "Documents folder"
+if [[ -d "$PATH/Documents" ]]; then
+    mkdir -p "$PATH/Documents"
+fi
+
+# create "Audios folder"
+if [[ -d "$PATH/documents" ]]; then
+    mkdir -p "$PATH/Audios"
+fi
+
+# create "Videos folder"
+if [[ -d "$PATH/Videos" ]]; then
+    mkdir -p "$PATH/Videos"
+fi
+
+# create "Image folder"
+if [[ -d "$PATH/Image" ]]; then
+    mkdir -p "$PATH/Image"
+fi
+
+# create "Archives folder"
+if [[ -d "$PATH/Archives" ]]; then
+    mkdir -p "$PATH/Archives"
+fi
+
+# create "Code folder"
+if [[ -d "$PATH/Code" ]]; then
+    mkdir -p "$PATH/Code"
+fi
