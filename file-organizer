@@ -4,43 +4,77 @@
 #		- have the script take the location of the folder that has unorganized files to organize it.
 # 		- check in each iteration the file extension and put it in the respetive folder.
 # 		- use regex to check for file extension.
-#		- sort documents(.pdf,.txt), Audios(.mp3), Videos(.mp4), Image(.jpg,.jpeg,.png), Archives/compressed files(.zip), codes/scripts(.sh,.py,.cpp,.c)
+#		- sort documents(.pdf,.txt), Audios(.mp3), Videos(.mp4), Image(.jpg,.jpeg,.png), Archives/compressed files(.zip,.tar), codes/scripts(.sh,.py,.cpp,.c,.bash)
 
 # take the location of the unorganized folder
 
 # either enter it as argument while calling the script or prompt if not passed as argument.
 if [[ -z $1 ]]; then
-    read -p "Enter the unorganized folder path: " PATH
+    read -p "Enter the unorganized folder path(Absolute path or relative path from the script): " TARGET_DIR
 else
-    PATH=$1
+    TARGET_DIR=$1
 fi
 
 # create "Documents folder"
-if [[ -d "$PATH/Documents" ]]; then
-    mkdir -p "$PATH/Documents"
+if ! [[ -d "$TARGET_DIR/Documents" ]]; then
+    mkdir -p "$TARGET_DIR/Documents"
 fi
 
 # create "Audios folder"
-if [[ -d "$PATH/documents" ]]; then
-    mkdir -p "$PATH/Audios"
+if ! [[ -d "$TARGET_DIR/Audios" ]]; then
+    mkdir -p "$TARGET_DIR/Audios"
 fi
 
 # create "Videos folder"
-if [[ -d "$PATH/Videos" ]]; then
-    mkdir -p "$PATH/Videos"
+if ! [[ -d "$TARGET_DIR/Videos" ]]; then
+    mkdir -p "$TARGET_DIR/Videos"
 fi
 
 # create "Image folder"
-if [[ -d "$PATH/Image" ]]; then
-    mkdir -p "$PATH/Image"
+if ! [[ -d "$TARGET_DIR/Images" ]]; then
+    mkdir -p "$TARGET_DIR/Images"
 fi
 
 # create "Archives folder"
-if [[ -d "$PATH/Archives" ]]; then
-    mkdir -p "$PATH/Archives"
+if ! [[ -d "$TARGET_DIR/Archives" ]]; then
+    mkdir -p "$TARGET_DIR/Archives"
 fi
 
 # create "Code folder"
-if [[ -d "$PATH/Code" ]]; then
-    mkdir -p "$PATH/Code"
+if ! [[ -d "$TARGET_DIR/Code" ]]; then
+    mkdir -p "$TARGET_DIR/Code"
 fi
+
+# loop through the files and sort them to respective folder.
+for file in "$TARGET_DIR"/*; do
+    # check if pdf file or text file
+    if [[ "$file" =~ \.pdf$ || "$file" =~ \.txt$ ]]; then
+        mv "$file" "$TARGET_DIR/Documents"
+        continue
+    fi
+    # check if it is a audio file (.mp3)
+    if [[ "$file" =~ \.mp3$ ]]; then
+        mv "$file" "$TARGET_DIR/Audios"
+        continue
+    fi
+    # check if it is a video file (.mp4)
+    if [[ "$file" =~ \.mp4$ ]]; then
+        mv "$file" "$TARGET_DIR/Videos"
+        continue
+    fi
+    # check if Image file (.png,.jpeg.,.jpg)
+    if [[ "$file" =~ \.jpg$ || "$file" =~ \.jpeg$ || "$file" =~ \.png$ ]]; then
+        mv "$file" "$TARGET_DIR/Images"
+        continue
+    fi
+    # check if it is a Archive/Zip file (.tar,.zip)
+    if [[ "$file" =~ \.zip$ || "$file" =~ \.tar$ ]]; then
+        mv "$file" "$TARGET_DIR/Archives"
+        continue
+    fi
+    # check if it is a Script/Code files (.py,.c,.cpp,.sh,.bash)
+    if [[ "$file" =~ \.py$ || "$file" =~ \.c$ || "$file" =~ \.cpp$ || "$file" =~ \.sh$ || "$file" =~ \.bash$ ]]; then
+        mv "$file" "$TARGET_DIR/Code"
+        continue
+    fi
+done
