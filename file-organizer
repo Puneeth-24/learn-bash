@@ -47,34 +47,30 @@ fi
 
 # loop through the files and sort them to respective folder.
 for file in "$TARGET_DIR"/*; do
+    case "$file" in
     # check if pdf file or text file
-    if [[ "$file" =~ \.pdf$ || "$file" =~ \.txt$ ]]; then
+    *.pdf | *.txt)
         mv "$file" "$TARGET_DIR/Documents"
-        continue
-    fi
-    # check if it is a audio file (.mp3)
-    if [[ "$file" =~ \.mp3$ ]]; then
+        ;;
+        # check if it is a audio file (.mp3)
+    *.mp3)
         mv "$file" "$TARGET_DIR/Audios"
-        continue
-    fi
-    # check if it is a video file (.mp4)
-    if [[ "$file" =~ \.mp4$ ]]; then
+        ;;
+        # check if it is a video file (.mp4)
+    *.mp4)
         mv "$file" "$TARGET_DIR/Videos"
-        continue
-    fi
-    # check if Image file (.png,.jpeg.,.jpg)
-    if [[ "$file" =~ \.jpg$ || "$file" =~ \.jpeg$ || "$file" =~ \.png$ ]]; then
+        ;;
+        # check if Image file (.png,.jpeg.,.jpg)
+    *.jpg | *.jpeg | *.png)
         mv "$file" "$TARGET_DIR/Images"
-        continue
-    fi
-    # check if it is a Archive/Zip file (.tar,.zip)
-    if [[ "$file" =~ \.zip$ || "$file" =~ \.tar$ ]]; then
+        ;;
+        # check if it is a Archive/Zip file (.tar,.zip)
+    *.zip | *.tar)
         mv "$file" "$TARGET_DIR/Archives"
-        continue
-    fi
-    # check if it is a Script/Code files (.py,.c,.cpp,.sh,.bash)
-    if [[ "$file" =~ \.py$ || "$file" =~ \.c$ || "$file" =~ \.cpp$ || "$file" =~ \.sh$ || "$file" =~ \.bash$ ]]; then
+        ;;
+        # check if it is a Script/Code files (.py,.c,.cpp,.sh,.bash)
+    *.py | *.c | *.cpp | *.sh | *.bash)
         mv "$file" "$TARGET_DIR/Code"
-        continue
-    fi
+        ;;
+    esac
 done
