@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+if [[ -n "$1" ]]; then
+    FILE_PATH="$1"
+else
+    read -p "Enter file path: " FILE_PATH
+fi
+
+FILE_PATH="$(pwd)/$FILE_PATH"
+
+if ! [[ -f "$FILE_PATH" ]]; then
+    echo "File does not exist: $FILE_PATH"
+    exit 1
+fi
+
+words=$(
+    wc -w test.txt | grep -o -E "[0-9]*"
+)
+
+lines=$(
+    wc -l test.txt | grep -o -E "[0-9]*"
+)
+
+chars=$(
+    wc -m test.txt | grep -o -E "[0-9]*"
+)
+echo "No. of characters: $chars"
+echo "No. of words: $words"
+echo "No. of lines: $lines"
